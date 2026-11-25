@@ -1,10 +1,60 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ hackathon.id }}{% endblock %}
+{% block title %}Hackathon n°{{ hackathon.id }}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        table {
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px 15px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+{% endblock %}
 
 {% block body %}
-    <h1>{{ hackathon.id }}</h1>
-    <p>{{ hackathon.lieu }}</p>
+    <h1>N°{{ hackathon.id }} - {{ hackathon.theme }}</h1>
+    <p>Ville : {{ hackathon.ville }}</p>
+    <p>Lieu : {{ hackathon.lieu }}</p>
+    <p>Date : du {{ hackathon.dateHeureDebut|date('d/m/Y à H:i') }}, au {{ hackathon.dateHeureFin|date('d/m/Y à H:i') }}</p>
 
-    <a href="{{ path('root') }}">← Retour à l'accueil</a>
+    <h2>Inscriptions</h2>
+    {% if hackathon.inscriptions is empty %}
+        <p>Aucune inscription trouvée</p>
+    {% else %}
+        <table>
+            <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Date d'inscription</th>
+                <th>Équipe</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for inscription in hackathon.inscriptions|sort((a, b) => a.equipe.nom <=> b.equipe.nom) %}
+                <tr>
+                    <td>{{ inscription.participant.nom }}</td>
+                    <td>{{ inscription.participant.prenom }}</td>
+                    <td>{{ inscription.date|date('d/m/Y à H:i') }}</td>
+                    <td>{% if inscription.equipe is defined and inscription.equipe is not null %}
+                        {{ inscription.equipe.nom }}
+                    {% else %}
+                        <span>Aucune équipe</span>
+                    {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+    <a href="{{ path('hackathons') }}">← Retour aux hackathons</a>
 {% endblock %}
