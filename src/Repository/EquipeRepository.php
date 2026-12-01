@@ -16,6 +16,21 @@ class EquipeRepository extends ServiceEntityRepository
         parent::__construct($registry, Equipe::class);
     }
 
+    public function findByHackathon(int $hackathonId): array
+    {
+        $entityManager = $this->getEntityManager();
+
+        $query = $entityManager->createQuery(
+            'SELECT e
+        FROM App\Entity\Equipe e
+        INNER JOIN e.projet p
+        WHERE p.hackathon = :id
+        ORDER BY e.nom ASC'
+        )->setParameter('id', $hackathonId);
+
+        return $query->getResult();
+    }
+
 //    /**
 //     * @return Equipe[] Returns an array of Equipe objects
 //     */

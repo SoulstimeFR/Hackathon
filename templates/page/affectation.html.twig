@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Affectation{% endblock %}
+
+{% block body %}
+
+    <h1>Affectation de l'Id n°{{ hackathon.id }} à une équipe</h1>
+    {% for message in app.flashes('success') %}
+        <p role="status">{{ message }}</p>
+    {% endfor %}
+
+    {{ form_start(form) }}
+    {{ form_row(form.equipe) }}
+    {{ form_row(form.enregistrer) }}
+    {{ form_end(form) }}
+{% endblock %}
