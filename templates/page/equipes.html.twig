@@ -1,8 +1,59 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Equipes{% endblock %}
+{% block title %}Liste des équipes{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px 15px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+{% endblock %}
 
 {% block body %}
-    <h1>Équipes</h1>
-    <p>test test test</p>
+    <h1>Liste des équipes et leurs participants</h1>
+
+    {% if equipes is empty %}
+        <p>Aucune équipe trouvée.</p>
+    {% else %}
+        {% for equipe in equipes %}
+            <h2>Équipe : {{ equipe.nom }}</h2>
+
+            {% if equipe.inscriptions is empty %}
+                <p>Aucun participant dans cette équipe.</p>
+            {% else %}
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Date d'inscription</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for inscription in equipe.inscriptions %}
+                        <tr>
+                            <td>{{ inscription.participant.id }}</td>
+                            <td>{{ inscription.participant.nom }}</td>
+                            <td>{{ inscription.participant.prenom }}</td>
+                            <td>{{ inscription.date|date('d/m/Y à H:i') }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
 {% endblock %}

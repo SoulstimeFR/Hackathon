@@ -1,17 +1,11 @@
-body {
-    background-color: white;
-    color: black;
+table {
+    border-collapse: collapse;
 }
-
-@font-face {
-    font-family: 'Monocraft';
-    src: url('/fonts/Monocraft-nerd-fonts-patched-Monocraft.woff2') format('woff2');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
+th, td {
+    border: 1px solid black;
+    padding: 8px 15px;
+    text-align: left;
 }
-
-body {
-    font-family: 'Monocraft', monospace;
+th {
+    background-color: #f2f2f2;
 }
-

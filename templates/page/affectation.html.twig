@@ -4,7 +4,7 @@
 
 {% block body %}
 
-    <h1>Affectation de l'Id n°{{ hackathon.id }} à une équipe</h1>
+    <h1>Affectation d'une équipe à l'Id n°{{ hackathon.id }}</h1>
     {% for message in app.flashes('success') %}
         <p role="status">{{ message }}</p>
     {% endfor %}

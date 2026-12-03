@@ -43,11 +43,10 @@ class PageController extends AbstractController
     }
 
     #[Route('/equipes', name: 'equipes')]
-    public function equipes(): Response
+    public function equipes(EquipeRepository $equipeRepository): Response
     {
-
         return $this->render('page/equipes.html.twig', [
-
+            'equipes' => $equipeRepository->findAll(),
         ]);
     }
 
@@ -59,7 +58,7 @@ class PageController extends AbstractController
         $form = $this->createFormBuilder()
             ->add('equipe', EntityType::class, [
                 'class' => Equipe::class,
-                'label' => 'Équipe',
+                'label' => 'Équipe : ',
                 'choices' => $listeEquipes,
                 'choice_label' => 'nom',
                 'placeholder' => 'Choisir une équipe',
